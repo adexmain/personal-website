@@ -1,0 +1,117 @@
+/* ===== COLOURS ===== */
+/* A variable stores a colour once so I can reuse it everywhere. */
+:root {
+  --main: #14304F;
+  --accent: #E3B04B;
+  --bg: #FFFFFF;
+  --text: #2B2F36;
+  --muted: #59616B;
+  --grey: #F4F6F9;
+  --border: #D7DDE5;
+  --error: #A32121;
+}
+
+/* Dark mode: the JavaScript sets data-theme="dark" on the page. */
+html[data-theme="dark"] {
+  --main: #AFC9E5;
+  --bg: #17212D;
+  --text: #F2F4F7;
+  --muted: #C0C8D1;
+  --grey: #202C39;
+  --border: #465361;
+  --error: #FF9B9B;
+}
+
+/* ===== BASIC STYLES ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Fira Sans", sans-serif; line-height: 1.6; }
+h1, h2, h3 { margin-top: 0; font-family: "Poppins", sans-serif; }
+h3 { margin-bottom: 8px; font-size: 1.15rem; }
+a { color: var(--main); }
+button, input, textarea { font: inherit; }
+:focus { outline: 3px solid var(--accent); }
+
+/* All pictures fill their box and are cropped neatly. */
+img { display: block; width: 100%; border-radius: 4px; object-fit: cover; }
+
+/* ===== NAVBAR ===== */
+.navbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 90%; max-width: 1100px; margin: 0 auto; padding: 16px 0; }
+.logo { font-family: "Poppins", sans-serif; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
+.nav-links { display: flex; gap: 16px; }
+.nav-links a { color: var(--text); text-decoration: none; }
+.icon-btn { min-width: 42px; min-height: 42px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); cursor: pointer; }
+.menu-btn { display: none; }
+
+/* ===== HERO ===== */
+.hero { display: grid; gap: 24px; width: 90%; max-width: 1100px; margin: 0 auto; padding: 32px 0 60px; }
+.hero h1 { margin-bottom: 10px; color: var(--main); font-size: 2rem; }
+.hero h2 { font-size: 1.25rem; }
+.eyebrow { margin: 0 0 4px; color: var(--muted); }
+.hero-img, .about-img { height: 360px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* ===== BUTTONS ===== */
+.btn { display: inline-block; padding: 10px 18px; border: 2px solid var(--main); border-radius: 4px; text-align: center; text-decoration: none; cursor: pointer; }
+.btn-primary { background: var(--main); color: var(--bg); }
+.btn-outline { background: transparent; color: var(--main); }
+.btn:hover { border-color: var(--accent); background: var(--accent); color: #2B2F36; }
+
+/* ===== SECTIONS ===== */
+.section { padding: 50px 0; }
+.section:nth-of-type(even) { background: var(--grey); } /* every second section is grey */
+.section > h2, .section > div, .section > ul { width: 90%; max-width: 1100px; margin-left: auto; margin-right: auto; }
+.section-title { margin-bottom: 24px; color: var(--main); font-size: 1.8rem; }
+
+/* Layout grids: one column on phones, more columns on bigger screens (see the bottom). */
+.about-grid, .skills-grid, .project-grid, .contact-grid, .experience-list, .education-list { display: grid; gap: 24px; }
+
+/* ===== SKILLS ===== */
+.tags, .education-list { margin: 0; padding: 0; list-style: none; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { padding: 5px 10px; border: 1px solid var(--border); background: var(--bg); }
+
+/* ===== PROJECTS ===== */
+.project-card { padding: 20px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); }
+
+/* ===== EXPERIENCE AND EDUCATION ===== */
+.experience-item, .education-list li { padding-left: 16px; border-left: 3px solid var(--accent); }
+.experience-item ul { padding-left: 20px; }
+.item-meta { margin-top: 0; color: var(--muted); }
+
+/* ===== GALLERY ===== */
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gallery-item { padding: 0; border: 0; background: none; cursor: pointer; }
+.gallery-item img { height: 220px; }
+
+/* ===== CONTACT FORM ===== */
+.contact-details p { overflow-wrap: anywhere; }
+.form-field { margin-bottom: 16px; }
+label { display: block; margin-bottom: 5px; }
+input, textarea { display: block; width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg); color: var(--text); }
+.field-error { min-height: 1.4em; margin: 3px 0 0; color: var(--error); }
+.form-success { margin-top: 12px; }
+
+/* ===== GALLERY VIEWER ===== */
+.lightbox { position: fixed; top: 0; left: 0; z-index: 5; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; padding: 48px 16px 16px; background: rgba(0, 0, 0, 0.85); }
+.lightbox[hidden] { display: none; } /* stays hidden until a picture is clicked */
+.lightbox img { width: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox-close { position: absolute; top: 12px; right: 16px; width: 44px; height: 44px; border: 1px solid #FFFFFF; border-radius: 4px; background: none; color: #FFFFFF; font-size: 1.8rem; cursor: pointer; }
+
+/* ===== FOOTER ===== */
+.footer { padding: 24px 16px; background: var(--main); color: var(--bg); text-align: center; }
+
+/* ===== TABLET AND DESKTOP ===== */
+@media (min-width: 768px) {
+  .hero, .about-grid, .skills-grid, .project-grid, .contact-grid { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 2.5rem; }
+  .gallery { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ===== PHONES: show the menu button instead of the full menu ===== */
+@media (max-width: 767px) {
+  .navbar { flex-wrap: wrap; }
+  .nav-links { display: none; order: 1; flex-direction: column; width: 100%; }
+  .nav-links.is-open { display: flex; } /* the JavaScript adds this class */
+  .menu-btn { display: inline-block; }
+}
